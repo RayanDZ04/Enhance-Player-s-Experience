@@ -1,0 +1,27 @@
+M = lambda n: unreal.load_asset(f"/Game/Signal/Meshes/{n}")
+def tpl(bp, n): return unreal.find_object(None, f"/Game/Signal/Blueprints/{bp}.{bp}_C:{n}_GEN_VARIABLE")
+V = unreal.Vector; R = unreal.Rotator
+def setm(bp, comp, mesh, loc=None, scale=(1, 1, 1), rot=(0, 0, 0), clear=True):
+    t = tpl(bp, comp)
+    t.set_editor_property("static_mesh", M(mesh))
+    if loc is not None: t.set_editor_property("relative_location", V(*loc))
+    t.set_editor_property("relative_scale3d", V(*scale)); t.set_editor_property("relative_rotation", R(*rot))
+    if clear: t.set_editor_property("override_materials", [])
+setm("BP_SignalEmitter", "Base", "SM_EmitterPedestal", (0, 0, 0))
+setm("BP_SignalEmitter", "Cap", "SM_EmitterCup", (0, 0, 100))
+setm("BP_SignalEmitter", "Crystal", "SM_Gem", (0, 0, 175), (0.7, 0.7, 0.7), clear=False)
+setm("BP_SignalBeacon", "Pillar", "SM_BeaconPillar", (0, 0, 0))
+setm("BP_SignalBeacon", "Foot", "SM_BeaconFoot", (0, 0, 0))
+setm("BP_SignalBeacon", "Lamp", "SM_BeaconGem", (0, 0, 390), (0.5, 0.5, 0.5), clear=False)
+tpl("BP_SignalBeacon", "Light").set_editor_property("relative_location", V(0, 0, 390))
+setm("BP_SignalDoor", "PillarL", "SM_DoorPillar", (0, -400, 0))
+setm("BP_SignalDoor", "PillarR", "SM_DoorPillar", (0, 400, 0))
+setm("BP_SignalDoor", "Lintel", "SM_DoorLintel", (0, 0, 650))
+setm("BP_SignalDoor", "Panel", "SM_DoorPanel", (0, 0, 300))
+s = tpl("BP_SignalDoor", "Strip"); s.set_editor_property("relative_location", V(-22, 0, 0)); s.set_editor_property("relative_scale3d", V(0.02, 0.198, 5.58))
+h = tpl("BP_SignalDoor", "StripH"); h.set_editor_property("relative_location", V(-22, 0, 0)); h.set_editor_property("relative_scale3d", V(0.02, 5.58, 0.09))
+for b in ("BP_SignalEmitter", "BP_SignalBeacon", "BP_SignalDoor"):
+    bp = unreal.load_asset(f"/Game/Signal/Blueprints/{b}")
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    unreal.EditorAssetLibrary.save_asset(f"/Game/Signal/Blueprints/{b}")
+"bp meshes set"

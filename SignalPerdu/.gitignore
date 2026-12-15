@@ -1,0 +1,8 @@
+﻿# Unreal
+Sprint3/Binaries/
+Sprint3/DerivedDataCache/
+Sprint3/Intermediate/
+Sprint3/Saved/
+Sprint3/.vs/
+*.sln
+*.VC.db
